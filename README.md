@@ -18,12 +18,28 @@ Open-source, self-hosted note-taking app that brings your everyday thoughts toge
 | **Source** | [https://github.com/usememos/memos](https://github.com/usememos/memos) |
 | **Website** | [https://usememos.com](https://usememos.com) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
+## First start and data
+
+Open `http://<host>:5230` to create the initial host account. By default
+Memos uses an embedded SQLite database stored in `/config` alongside any
+uploaded attachments.
+
+## External database
+
+To use PostgreSQL or MySQL instead of SQLite, set `MEMOS_DRIVER` to
+`postgres` or `mysql` and pass the connection string via `MEMOS_DSN` (or
+`MEMOS_DSN_FILE`).
+
+## CLI subcommands
+
+Run Memos CLI commands as `bsd` in `/config`, for example:
+
+```sh
+podman exec memos memos version
+```
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -115,6 +131,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **Memos** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install memos
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -167,26 +191,10 @@ Open `http://<server>:5230` from another machine (the server's own browser can't
 |------|----------|-------------|
 | `5230` | TCP | Web UI and API |
 
-## First start and data
-
-Open `http://<host>:5230` to create the initial host account. By default
-Memos uses an embedded SQLite database stored in `/config` alongside any
-uploaded attachments.
-
-## External database
-
-To use PostgreSQL or MySQL instead of SQLite, set `MEMOS_DRIVER` to
-`postgres` or `mysql` and pass the connection string via `MEMOS_DSN` (or
-`MEMOS_DSN_FILE`).
-
-## CLI subcommands
-
-Run Memos CLI commands as `bsd` in `/config`, for example:
-
-```sh
-podman exec memos memos version
-```
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
