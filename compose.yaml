@@ -3,7 +3,7 @@ name: memos
 x-daemonless:
   title: "Memos"
   icon: ":material-note-text:"
-  category: "Productivity"
+  category: "Productivity & Docs"
   description: "Open-source, self-hosted note-taking app that brings your everyday thoughts together in a personal timeline."
   upstream_url: "https://github.com/usememos/memos"
   web_url: "https://usememos.com"
